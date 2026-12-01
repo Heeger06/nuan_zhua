@@ -1,0 +1,230 @@
+{
+  "main": {
+    "id": "a117e764720b10ca",
+    "type": "split",
+    "children": [
+      {
+        "id": "545208f68fbe0af3",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "895802d133e09527",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "AGENTS.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "AGENTS"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "aebceee51c0b3271",
+    "type": "split",
+    "children": [
+      {
+        "id": "39737f141f33fead",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "5839e2f9f282b042",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "0de2594843446fe4",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "30f2cc1c7c90e7bd",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "37acba380fb95d42",
+    "type": "split",
+    "children": [
+      {
+        "id": "588847a419805a6c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "0d4203ea495c9507",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "AGENTS.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "反向链接"
+            }
+          },
+          {
+            "id": "587600b070d00d48",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "AGENTS.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "出链"
+            }
+          },
+          {
+            "id": "3902a0919261ce17",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "98eb1a2ddbac3732",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "4b2111a3f4728fa8",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "AGENTS.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "895802d133e09527",
+  "lastOpenFiles": [
+    "server/node_modules/mime/src/test.js",
+    "server/node_modules/mime/src/build.js",
+    "server/node_modules/mime/src",
+    "server/node_modules/jws/lib/verify-stream.js",
+    "server/node_modules/jws/lib/tostring.js",
+    "server/node_modules/jws/lib/sign-stream.js",
+    "server/node_modules/jws/lib/data-stream.js",
+    "server/node_modules/jws/lib",
+    "server/node_modules/@types/node/zlib/iter.d.ts",
+    "server/node_modules/@types/node/zlib",
+    "server/node_modules/@types/node/util/types.d.ts",
+    "server/node_modules/ms/readme.md",
+    "server/node_modules/ms/license.md",
+    "server/node_modules/type-is/README.md",
+    "server/node_modules/type-is/HISTORY.md",
+    "server/node_modules/setprototypeof/README.md",
+    "server/node_modules/proxy-addr/README.md",
+    "server/node_modules/proxy-addr/HISTORY.md",
+    "server/node_modules/parseurl/README.md",
+    "server/node_modules/parseurl/HISTORY.md",
+    "server/node_modules/on-finished/README.md",
+    "server/node_modules/merge-descriptors/README.md",
+    "server/node_modules/merge-descriptors/HISTORY.md",
+    "server/node_modules/finalhandler/SECURITY.md",
+    "server/node_modules/finalhandler/README.md",
+    "server/node_modules/finalhandler/HISTORY.md",
+    "server/node_modules/fresh/README.md",
+    "server/node_modules/fresh/HISTORY.md",
+    "server/node_modules/etag/README.md",
+    "server/node_modules/etag/HISTORY.md",
+    "server/node_modules/escape-html/Readme.md",
+    "server/node_modules/cookie-signature/Readme.md",
+    "server/node_modules/cookie-signature/History.md",
+    "server/node_modules/encodeurl/README.md",
+    "server/node_modules/content-type/README.md",
+    "server/node_modules/content-type/HISTORY.md"
+  ]
+}
