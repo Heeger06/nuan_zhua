@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 
+import { getCurrentUser, login as loginApi, register as registerApi } from '../api/auth';
 import { TOKEN_KEY, USER_KEY } from '../constants/auth';
 
 const readStoredUser = () => {
@@ -42,6 +43,27 @@ export const useUserStore = defineStore('user', {
       } else {
         localStorage.removeItem(USER_KEY);
       }
+    },
+    async login(credentials) {
+      const response = await loginApi(credentials);
+      this.setAuth(response.data);
+      return response.data;
+    },
+    async register(payload) {
+      const response = await registerApi(payload);
+      return response.data;
+    },
+    async fetchCurrentUser() {
+      if (!this.token) {
+        return null;
+      }
+
+      const response = await getCurrentUser();
+      this.setUser(response.data);
+      return response.data;
+    },
+    logout() {
+      this.clearAuth();
     },
     clearAuth() {
       this.token = '';
