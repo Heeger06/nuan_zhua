@@ -14,6 +14,14 @@ const errorHandler = (err, req, res, next) => {
     );
   }
 
+  if (err.name === 'MulterError') {
+    const message = err.code === 'LIMIT_FILE_SIZE'
+      ? '\u6587\u4ef6\u5927\u5c0f\u4e0d\u80fd\u8d85\u8fc7 5MB'
+      : '\u6587\u4ef6\u4e0a\u4f20\u5931\u8d25';
+
+    return sendError(res, 400, ERROR_CODES[400], message);
+  }
+
   const requestedStatus = Number(err.status);
   const status = ERROR_CODES[requestedStatus] ? requestedStatus : 500;
   const code = ERROR_CODES[status];

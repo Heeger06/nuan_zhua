@@ -1,4 +1,11 @@
+const path = require('path');
+const dotenv = require('dotenv');
 const mysql = require('mysql2/promise');
+
+dotenv.config({
+  path: path.join(__dirname, '..', '.env'),
+  quiet: true
+});
 
 const parsePositiveInteger = (value, fallback) => {
   const parsed = Number.parseInt(value, 10);

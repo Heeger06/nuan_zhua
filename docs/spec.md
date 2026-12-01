@@ -358,7 +358,7 @@ CREATE TABLE IF NOT EXISTS volunteers_donations (
 
 - `users`：3 条 —— `admin/123456`（admin）、`volunteer01/123456`（volunteer）、`user01/123456`（user），密码统一 bcrypt 哈希。
     
-- `animals`：**7 条**，覆盖全部 7 个状态 —— `待审核`×1、`待救助`×1、`治疗中`×1、`可领养`×2、`已领养`×1、`已驳回`×1（含 `reject_reason` 示例）、`已放归`×1。
+- `animals`：**8 条**，覆盖全部 7 个状态 —— `待审核`×1、`待救助`×1、`治疗中`×1、`可领养`×2、`已领养`×1、`已驳回`×1（含 `reject_reason` 示例）、`已放归`×1。
     
 - `rescue_logs`：3 条，关联 `治疗中` 与 `可领养` 的动物。
     
@@ -535,7 +535,7 @@ json
     
 2. 创建库 `warm_paw`（`utf8mb4`）；执行 `schema.sql` 建 5 张表（含 CHECK 与生成列唯一索引）；执行 `seed.sql` 插入种子数据。
     
-3. **完成标志**：5 张表外键正常，CHECK 约束与 `uk_pending_app` 生效，种子数据可查（7 条动物覆盖全部 7 状态），`users` 含 3 个角色账号。
+3. **完成标志**：5 张表外键正常，CHECK 约束与 `uk_pending_app` 生效，种子数据可查（8 条动物覆盖全部 7 状态），`users` 含 3 个角色账号。
     
 
 ### 第二阶段：后端与接口

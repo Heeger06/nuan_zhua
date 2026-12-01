@@ -3,6 +3,14 @@ const cors = require('cors');
 const express = require('express');
 const morgan = require('morgan');
 
+const authRoutes = require('./routes/authRoutes');
+const userRoutes = require('./routes/userRoutes');
+const animalRoutes = require('./routes/animalRoutes');
+const rescueRoutes = require('./routes/rescueRoutes');
+const adoptionRoutes = require('./routes/adoptionRoutes');
+const activityRoutes = require('./routes/activityRoutes');
+const statisticsRoutes = require('./routes/statisticsRoutes');
+const uploadRoutes = require('./routes/uploadRoutes');
 const { responseMiddleware, notFound } = require('./middleware/response');
 const errorHandler = require('./middleware/errorHandler');
 
@@ -19,6 +27,15 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.get('/health', (req, res) => {
   res.success({ status: 'ok' });
 });
+
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/animals', animalRoutes);
+app.use('/api/rescues', rescueRoutes);
+app.use('/api/adoptions', adoptionRoutes);
+app.use('/api/activities', activityRoutes);
+app.use('/api/statistics', statisticsRoutes);
+app.use('/api/upload', uploadRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
