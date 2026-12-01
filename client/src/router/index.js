@@ -11,6 +11,7 @@ const HomeView = () => import('../views/HomeView.vue');
 const PlaceholderView = () => import('../views/PlaceholderView.vue');
 const AnimalListView = () => import('../views/AnimalListView.vue');
 const ReportAuditView = () => import('../views/ReportAuditView.vue');
+const RescueTrackView = () => import('../views/RescueTrackView.vue');
 const adminOnly = [ROLES.ADMIN];
 
 const router = createRouter({
@@ -54,7 +55,7 @@ const router = createRouter({
         {
           path: 'rescues',
           name: 'rescues',
-          component: PlaceholderView,
+          component: RescueTrackView,
           meta: { title: '\u6551\u52a9\u8ffd\u8e2a' }
         },
         {
