@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
-import { ElMessage, ElMessageBox } from 'element-plus';
+import { ElMessage } from 'element-plus/es/components/message/index';
+import { ElMessageBox } from 'element-plus/es/components/message-box/index';
 import { useRoute, useRouter } from 'vue-router';
 
 import { ROLE_LABELS, ROLES } from '../constants/roles';
