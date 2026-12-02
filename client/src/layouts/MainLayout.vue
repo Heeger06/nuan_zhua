@@ -362,4 +362,40 @@ const handleLogout = async () => {
     padding: 18px;
   }
 }
-</style>
+
+/* Responsive containment */
+.app-shell {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.app-sidebar,
+.app-main,
+.app-nav {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 820px) {
+  .app-shell {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-x: hidden;
+  }
+
+  .app-sidebar {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .app-nav {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .app-menu {
+    width: max-content;
+    min-width: max-content;
+  }
+}</style>
