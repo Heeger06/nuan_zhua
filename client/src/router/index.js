@@ -14,6 +14,8 @@ const ReportAuditView = () => import('../views/ReportAuditView.vue');
 const RescueTrackView = () => import('../views/RescueTrackView.vue');
 const AdoptionView = () => import('../views/AdoptionView.vue');
 const ActivityView = () => import('../views/ActivityView.vue');
+const StatisticsView = () => import('../views/StatisticsView.vue');
+const UserRoleView = () => import('../views/UserRoleView.vue');
 const adminOnly = [ROLES.ADMIN];
 
 const router = createRouter({
@@ -81,13 +83,13 @@ const router = createRouter({
         {
           path: 'statistics',
           name: 'statistics',
-          component: PlaceholderView,
+          component: StatisticsView,
           meta: { title: '\u6570\u636e\u7edf\u8ba1', roles: adminOnly }
         },
         {
           path: 'admin/users',
           name: 'admin-users',
-          component: PlaceholderView,
+          component: UserRoleView,
           meta: { title: '\u89d2\u8272\u7ba1\u7406', roles: adminOnly }
         },
         {
