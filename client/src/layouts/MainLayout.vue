@@ -35,6 +35,41 @@ const menuItems = computed(() => {
 
 const currentTitle = computed(() => route.meta.title || '\u5de5\u4f5c\u53f0');
 const roleLabel = computed(() => ROLE_LABELS[userStore.role] || '\u7528\u6237');
+const nicknameLabel = computed(() => userStore.user?.nickname || userStore.user?.username || '\u7528\u6237');
+
+const writeClipboard = async (text) => {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  const copied = document.execCommand('copy');
+  textarea.remove();
+
+  if (!copied) throw new Error('Copy failed');
+};
+
+const copyUserId = async () => {
+  const userId = userStore.user?.id;
+  if (userId === undefined || userId === null) {
+    ElMessage.warning('\u5f53\u524d\u7528\u6237 ID \u4e0d\u53ef\u7528');
+    return;
+  }
+
+  try {
+    await writeClipboard(String(userId));
+    ElMessage.success(`\u5df2\u590d\u5236\u7528\u6237 ID\uff1a${userId}`);
+  } catch (error) {
+    ElMessage.error('\u590d\u5236\u7528\u6237 ID \u5931\u8d25');
+  }
+};
 
 const handleLogout = async () => {
   try {
@@ -73,10 +108,17 @@ const handleLogout = async () => {
       </nav>
 
       <div class="app-account">
-        <div>
-          <strong>{{ userStore.displayName }}</strong>
+        <button
+          type="button"
+          class="app-account__identity"
+          title="\u70b9\u51fb\u590d\u5236\u7528\u6237 ID"
+          :aria-label="`\u590d\u5236\u5f53\u524d\u7528\u6237 ID ${userStore.user?.id ?? ''}`"
+          @click="copyUserId"
+        >
+          <strong>{{ nicknameLabel }}</strong>
           <span>{{ roleLabel }}</span>
-        </div>
+          <small>ID: {{ userStore.user?.id ?? '-' }}</small>
+        </button>
         <el-button plain @click="handleLogout">{{ '\u9000\u51fa' }}</el-button>
       </div>
     </aside>
@@ -185,9 +227,32 @@ const handleLogout = async () => {
   border-top: 1px solid var(--wp-border);
 }
 
+.app-account__identity {
+  min-width: 0;
+  flex: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 .app-account strong,
-.app-account span {
+.app-account span,
+.app-account small {
   display: block;
+}
+
+.app-account small {
+  margin-top: 3px;
+  color: var(--wp-primary-strong);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.app-account__identity:hover small {
+  text-decoration: underline;
 }
 
 .app-account strong {
@@ -283,7 +348,8 @@ const handleLogout = async () => {
   }
 
   .app-account {
-    display: none;
+    display: flex;
+    padding: 14px 18px;
   }
 
   .app-header {

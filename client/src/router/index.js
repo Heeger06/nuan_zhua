@@ -8,7 +8,7 @@ const LoginView = () => import('../views/LoginView.vue');
 const RegisterView = () => import('../views/RegisterView.vue');
 const MainLayout = () => import('../layouts/MainLayout.vue');
 const HomeView = () => import('../views/HomeView.vue');
-const PlaceholderView = () => import('../views/PlaceholderView.vue');
+
 const AnimalListView = () => import('../views/AnimalListView.vue');
 const ReportAuditView = () => import('../views/ReportAuditView.vue');
 const RescueTrackView = () => import('../views/RescueTrackView.vue');
@@ -16,6 +16,7 @@ const AdoptionView = () => import('../views/AdoptionView.vue');
 const ActivityView = () => import('../views/ActivityView.vue');
 const StatisticsView = () => import('../views/StatisticsView.vue');
 const UserRoleView = () => import('../views/UserRoleView.vue');
+const ReleaseManagementView = () => import('../views/ReleaseManagementView.vue');
 const adminOnly = [ROLES.ADMIN];
 
 const router = createRouter({
@@ -77,7 +78,7 @@ const router = createRouter({
         {
           path: 'admin/audits',
           name: 'admin-audits',
-          component: PlaceholderView,
+          component: ReportAuditView,
           meta: { title: '\u5ba1\u6838\u7ba1\u7406', roles: adminOnly }
         },
         {
@@ -95,13 +96,13 @@ const router = createRouter({
         {
           path: 'admin/releases',
           name: 'admin-releases',
-          component: PlaceholderView,
+          component: ReleaseManagementView,
           meta: { title: '\u653e\u5f52\u7ba1\u7406', roles: adminOnly }
         },
         {
           path: 'admin/follow-ups',
           name: 'admin-follow-ups',
-          component: PlaceholderView,
+          component: AdoptionView,
           meta: { title: '\u56de\u8bbf\u7ba1\u7406', roles: adminOnly }
         }
       ]

@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, ref } from 'vue';
+import { nextTick, reactive, ref } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 
 import { updateUserRole } from '../api/users';
@@ -38,6 +38,47 @@ const rules = {
 };
 
 const roleOptions = Object.values(ROLES);
+const readUserIdFromClipboard = async () => {
+  if (!navigator.clipboard?.readText) {
+    throw new Error('Clipboard API unavailable');
+  }
+
+  const text = await navigator.clipboard.readText();
+  const userId = Number(text.trim());
+
+  if (!Number.isSafeInteger(userId) || userId <= 0) {
+    throw new Error('Clipboard does not contain a valid user ID');
+  }
+
+  form.userId = userId;
+  await nextTick();
+  formRef.value?.clearValidate('userId');
+  return userId;
+};
+
+const pasteUserId = async () => {
+  try {
+    const userId = await readUserIdFromClipboard();
+    ElMessage.success(`\u5df2\u4ece\u526a\u8d34\u677f\u586b\u5165\u7528\u6237 ID\uff1a${userId}`);
+  } catch (error) {
+    ElMessage.warning('\u526a\u8d34\u677f\u4e2d\u6ca1\u6709\u6709\u6548\u7684\u7528\u6237 ID\uff0c\u8bf7\u5148\u590d\u5236 ID');
+  }
+};
+
+const quickPromote = async (role) => {
+  if (!form.userId) {
+    try {
+      await readUserIdFromClipboard();
+    } catch (error) {
+      ElMessage.warning('\u8bf7\u5148\u590d\u5236\u7528\u6237 ID\uff0c\u6216\u624b\u52a8\u8f93\u5165 ID');
+      return;
+    }
+  }
+
+  form.role = role;
+  await nextTick();
+  await submit();
+};
 
 const submit = async () => {
   try {
@@ -101,13 +142,27 @@ const reset = () => {
 
         <el-form ref="formRef" :model="form" :rules="rules" label-position="top" @submit.prevent="submit">
           <el-form-item :label="labels.userId" prop="userId">
-            <el-input-number v-model="form.userId" :min="1" :max="Number.MAX_SAFE_INTEGER" controls-position="right" class="full-width" :placeholder="labels.userIdPlaceholder" />
+            <div class="id-input-row">
+              <el-input-number
+                v-model="form.userId"
+                :min="1"
+                :max="Number.MAX_SAFE_INTEGER"
+                controls-position="right"
+                class="full-width"
+                :placeholder="labels.userIdPlaceholder"
+              />
+              <el-button plain @click="pasteUserId">{{ '\u4ece\u526a\u8d34\u677f\u586b\u5165' }}</el-button>
+            </div>
           </el-form-item>
           <el-form-item :label="labels.newRole" prop="role">
             <el-select v-model="form.role" class="full-width">
               <el-option v-for="role in roleOptions" :key="role" :label="ROLE_LABELS[role]" :value="role" />
             </el-select>
-          </el-form-item>
+          </el-form-item>          <div class="quick-actions">
+            <span>{{ '\u5feb\u6377\u63d0\u5347\u5f53\u524d ID' }}</span>
+            <el-button plain @click="quickPromote(ROLES.VOLUNTEER)">{{ '\u63d0\u5347\u4e3a\u5fd7\u613f\u8005' }}</el-button>
+            <el-button type="warning" plain @click="quickPromote(ROLES.ADMIN)">{{ '\u63d0\u5347\u4e3a\u7ba1\u7406\u5458' }}</el-button>
+          </div>
           <div class="form-actions">
             <el-button type="primary" size="large" native-type="submit" :loading="loading">{{ labels.submit }}</el-button>
             <el-button size="large" plain @click="reset">{{ labels.reset }}</el-button>
@@ -176,6 +231,30 @@ const reset = () => {
   width: 100%;
 }
 
+.id-input-row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.id-input-row :deep(.el-input-number) {
+  flex: 1;
+}
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: -2px 0 20px;
+}
+
+.quick-actions span {
+  width: 100%;
+  color: var(--wp-muted);
+  font-size: 12px;
+}
+
 .form-actions {
   display: flex;
   gap: 12px;
@@ -231,6 +310,10 @@ const reset = () => {
   .form-actions :deep(.el-button) {
     width: 100%;
     margin-left: 0;
+  }
+
+  .id-input-row {
+    flex-direction: column;
   }
 }
 </style>

@@ -5,7 +5,7 @@ SET time_zone = '+00:00';
 
 START TRANSACTION;
 
--- 3 个角色账号，密码均为 123456，bcrypt 10 轮哈希
+-- Fixed seed user IDs: admin=1, volunteer01=2, user01=3. New users start at 2428524000. Password: 123456.
 INSERT INTO users (id, username, password_hash, nickname, phone, role, status)
 VALUES
   (1, 'admin', '$2b$10$UQ408sWKXImzt.I2uxOasudXHE8c/H51Y3WdKqbRVmoLfQr7v9hTW', '管理员', '13800000001', 'admin', 1),

@@ -214,7 +214,7 @@
 
 ### 7.1 通用约定
 
-- 主键 `BIGINT UNSIGNED AUTO_INCREMENT`。
+- 主键 `BIGINT UNSIGNED AUTO_INCREMENT`；其中 **`users` 表自增起始值为 `2428524000`**（新用户按注册时间先后从 `2428524000` 起逐个递增 1）。
 - 时间 `DATETIME`，默认 `CURRENT_TIMESTAMP`；需要更新时间的表加 `updated_at ... ON UPDATE CURRENT_TIMESTAMP`。
 - **时区**：连接池设置 `timezone: 'Z'`；库内一律按 UTC 存储，前端格式化展示。禁止在 SQL 层使用 `NOW()` 之外的本地时区函数做业务判断。
 - `animals`、`adoption_apps`、`volunteers_donations` 使用 `deleted_at` 软删除，查询默认 `deleted_at IS NULL`；`rescue_logs` 为流水，不软删。
@@ -240,7 +240,7 @@ CREATE TABLE IF NOT EXISTS users (
   deleted_at DATETIME NULL,
   KEY idx_role (role),
   CONSTRAINT chk_users_role CHECK (role IN ('user','volunteer','admin'))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户表';
+) ENGINE=InnoDB AUTO_INCREMENT=2428524000 DEFAULT CHARSET=utf8mb4 COMMENT='用户表';
 
 -- 1. 流浪动物档案
 CREATE TABLE IF NOT EXISTS animals (
@@ -356,7 +356,8 @@ CREATE TABLE IF NOT EXISTS volunteers_donations (
 
 ### 7.3 种子数据（`seed.sql`）
 
-- `users`：3 条 —— `admin/123456`（admin）、`volunteer01/123456`（volunteer）、`user01/123456`（user），密码统一 bcrypt 哈希。
+
+- `users`：3 条 —— 种子账号显式指定 `id` 为 `1 / 2 / 3`（`admin/123456`、`volunteer01/123456`、`user01/123456`），表自增起点设为 `2428524000`，确保前台首位新注册用户起 `id` 严格从 `2428524000` 按注册先后递增 1。
     
 - `animals`：**8 条**，覆盖全部 7 个状态 —— `待审核`×1、`待救助`×1、`治疗中`×1、`可领养`×2、`已领养`×1、`已驳回`×1（含 `reject_reason` 示例）、`已放归`×1。
     
@@ -403,6 +404,7 @@ CREATE TABLE IF NOT EXISTS volunteers_donations (
 |PATCH|`/api/users/:id/role`|admin|`role: 'user'\|'volunteer'\|'admin'`|`{ id, role }`|
 
 - 注册密码 ≥6 位；用户名重复返回 40901。
+- 注册成功后响应 `data.id` 返回分配的递增 ID（`2428524000` 起），前端跳转登录前通过 `ElMessage.success` 提示“注册成功，您的用户 ID 为：{id}”。
     
 - `PATCH /api/users/:id/role` 不允许把最后一个 admin 降级（返回 40901）。
     
@@ -554,8 +556,9 @@ json
 1. Vite 创建 Vue 3 项目，装 Router/Pinia/Element Plus/ECharts/Axios；封装 `utils/request.js`（Token 注入、401 跳登录、业务码统一提示）与 Pinia 用户 store；时间统一格式化展示。
     
 2. 实现登录/注册页、路由守卫与角色菜单（admin 才显示审核、统计、角色管理、放归、回访）。
+3. **左下角用户信息展示**：已登录状态下，在系统侧边栏/布局**左下角**固定展示当前用户的 `nickname`、角色标签及 `ID: {user.id}`（从 Pinia 读取，支持点击一键复制 ID），方便普通用户查看及提供给管理员进行角色管理。
     
-3. 开发 6 个模块页面：
+4. 开发 6 个模块页面：
     
     - 档案：卡片/列表 + 筛选 + 详情抽屉（含救助时间线）；`已驳回` 状态锁死编辑入口并展示 `reject_reason` 与引导文案。
         
@@ -569,7 +572,7 @@ json
         
     - 统计：ECharts 三图 + 窗口自适应。
         
-4. **完成标志**：6 页路由顺畅、无控制台报错、空状态与 loading 完整、驳回有二次确认、`已驳回` 无重新提交入口。
+5. **完成标志**：6 页路由顺畅、无控制台报错、空状态与 loading 完整、驳回有二次确认、`已驳回` 无重新提交入口。
     
 
 ### 第四阶段：联调与收尾

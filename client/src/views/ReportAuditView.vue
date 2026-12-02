@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, onMounted, reactive, ref } from 'vue';
+import { useRoute } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
 
 import { auditAnimal, getAnimals, reportAnimal } from '../api/animals';
@@ -18,6 +19,7 @@ import { ALLOWED_IMAGE_TYPES, IMAGE_ACCEPT, MAX_IMAGE_SIZE } from '../constants/
 import { useUserStore } from '../stores/user';
 import { formatDateTime } from '../utils/date';
 
+const route = useRoute();
 const userStore = useUserStore();
 const isAdmin = computed(() => userStore.role === ROLES.ADMIN);
 
@@ -80,7 +82,7 @@ const formRef = ref();
 const form = reactive(createReportForm());
 const submitting = ref(false);
 const uploading = ref(false);
-const activeTab = ref('report');
+const activeTab = ref(route.path === '/admin/audits' ? 'audit' : 'report');
 const createdReport = ref(null);
 
 const rules = {

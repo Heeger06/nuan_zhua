@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue';
+import { useRoute } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
 
 import {
@@ -25,6 +26,7 @@ import { ROLES } from '../constants/roles';
 import { useUserStore } from '../stores/user';
 import { formatDateTime } from '../utils/date';
 
+const route = useRoute();
 const userStore = useUserStore();
 const isAdmin = computed(() => userStore.role === ROLES.ADMIN);
 
@@ -76,7 +78,7 @@ const animalsLoading = ref(false);
 const applicationFormRef = ref();
 const submittingApplication = ref(false);
 const applicationResult = ref(null);
-const activeTab = ref('apply');
+const activeTab = ref(route.path === '/admin/follow-ups' || route.query.tab === 'list' ? 'list' : 'apply');
 
 const applicationForm = reactive({
   animal_id: null,

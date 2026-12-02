@@ -70,13 +70,16 @@ const handleSubmit = async () => {
 
   loading.value = true;
   try {
-    await userStore.register({
+    const registeredUser = await userStore.register({
       username: form.username,
       password: form.password,
       nickname: form.nickname,
       phone: form.phone
     });
-    ElMessage.success('\u6ce8\u518c\u6210\u529f\uff0c\u8bf7\u767b\u5f55');
+    ElMessage.success({
+      message: `\u6ce8\u518c\u6210\u529f\uff0c\u60a8\u7684\u7528\u6237 ID\uff1a${registeredUser.id}`,
+      duration: 6000
+    });
     await router.replace({ name: 'login', query: { username: form.username } });
   } catch (error) {
     // The request interceptor displays the business error.

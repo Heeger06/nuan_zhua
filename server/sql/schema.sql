@@ -25,7 +25,9 @@ CREATE TABLE IF NOT EXISTS users (
   deleted_at DATETIME NULL,
   KEY idx_role (role),
   CONSTRAINT chk_users_role CHECK (role IN ('user','volunteer','admin'))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户表';
+) ENGINE=InnoDB AUTO_INCREMENT=2428524000 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户表';
+
+ALTER TABLE users AUTO_INCREMENT = 2428524000;
 
 -- 1. 流浪动物档案
 CREATE TABLE IF NOT EXISTS animals (
